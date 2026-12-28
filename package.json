@@ -1,0 +1,27 @@
+{
+  "name": "ai-slop-pr-guard",
+  "version": "1.0.0",
+  "description": "Zero-dependency GitHub Action and CLI that detects low-effort AI-slop pull requests (generic descriptions, missing tests, placeholder code, hallucinated imports, massive refactors).",
+  "type": "module",
+  "license": "MIT",
+  "author": "TDW-123",
+  "bin": { "ai-slop-pr-guard": "./dist/cli.mjs" },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.mjs", "require": "./dist/index.cjs" } },
+  "files": ["dist", "action.yml", "README.md", "LICENSE"],
+  "engines": { "node": ">=20.0.0" },
+  "keywords": ["github-action", "pull-request", "code-review", "ai", "llm", "quality", "typescript", "zero-dependency"],
+  "repository": { "type": "git", "url": "git+https://github.com/TDW-123/ai-slop-pr-guard.git" },
+  "homepage": "https://github.com/TDW-123/ai-slop-pr-guard#readme",
+  "bugs": { "url": "https://github.com/TDW-123/ai-slop-pr-guard/issues" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "bench": "node scripts/bench.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": { "@types/node": "^22.10.0", "esbuild": "^0.25.0", "typescript": "^5.7.0" }
+}

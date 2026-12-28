@@ -1,0 +1,33 @@
+name: 'ai-slop-pr-guard'
+description: 'Scan pull requests for low-effort AI-slop patterns and emit structured review scores and Markdown reports.'
+author: 'TDW-123'
+branding:
+  icon: 'shield'
+  color: 'orange'
+inputs:
+  diff-path:
+    description: 'Path to unified diff file to inspect.'
+    required: false
+    default: ''
+  pr-title:
+    description: 'Pull request title.'
+    required: false
+    default: ''
+  pr-body:
+    description: 'Pull request description body.'
+    required: false
+    default: ''
+  max-score:
+    description: 'Maximum allowed slop score (0-100) before failing.'
+    required: false
+    default: '60'
+outputs:
+  slop-score:
+    description: 'Computed slop risk score (0-100).'
+  verdict:
+    description: 'pass, warn, or fail.'
+  finding-count:
+    description: 'Number of triggered heuristics.'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
