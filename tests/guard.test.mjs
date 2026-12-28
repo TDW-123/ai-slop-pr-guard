@@ -51,3 +51,32 @@ test('passes clean focused PR with tests and supports CJS', () => {
   assert.equal(res.verdict, 'pass');
   assert.equal(res.score, 0);
 });
+
+test('Python imports check only new external roots against project dependencies', () => {
+  const files = parseUnifiedDiff([
+    '+++ b/src/example.py',
+    '-import existing',
+    '+import existing, httpx as http, missing_lib',
+    '+from missing_lib.api import Client',
+    '+from .local import config',
+    '+import os, json, pytest',
+    '+from yaml import safe_load',
+    '+++ b/src/local.py',
+    '+import example',
+    '+++ b/example.ts',
+    '+import ignored',
+  ].join('\n'));
+  const pyproject = `[project]
+dependencies = [
+  "httpx[http2]>=0.25", # comment
+  'PyYAML>=6',
+]
+[project.optional-dependencies]
+dev = ["pytest"]`;
+  const check = (manifest) => analyzePr({ title: 'Feature', body: '', files, pyproject: manifest })
+    .findings.find((finding) => finding.rule === 'python-import-check');
+  assert.deepEqual(check(pyproject).evidence, ['missing_lib (src/example.py)']);
+  assert.equal(check(undefined), undefined);
+  assert.equal(check('[project]\ndynamic = ["dependencies"]'), undefined);
+  assert.equal(check('[project]\ndependencies = ["httpx"'), undefined);
+});

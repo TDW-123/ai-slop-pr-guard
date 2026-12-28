@@ -50,6 +50,8 @@ npx ai-slop-pr-guard --diff pr.diff --title "feat: ..." --body "..." --format ma
 
 ## Contributing
 
+The `python-import-check` heuristic reads static `[project]` dependencies and simple optional dependency arrays from the working directory's `pyproject.toml`. Library callers may pass `pyproject` (TOML text) and `pythonModules` (local module roots) to `analyzePr`. It checks added Python imports against distribution names, common aliases, Python 3.11 standard modules and local modules. It is a heuristic: unusual aliases, nested layouts and imports in strings can produce false positives. Dynamic declarations and unsupported dependency formats are skipped.
+
 See [CONTRIBUTING.md](CONTRIBUTING.md) to add a heuristic in `src/heuristics/` in 2 minutes.
 
 ## 15 Good First Issues
@@ -60,7 +62,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) to add a heuristic in `src/heuristics/` i
 4. Add `emoji-spam` heuristic for excessive decorative emoji in code/PRs
 5. Add `try-catch-swallow` heuristic for empty catch blocks
 6. Add `console-log-leftover` heuristic for debug logs in `src/`
-7. Add `python-import-check` reading `pyproject.toml` dependencies
+7. Support additional Python dependency formats beyond static PEP 621 arrays
 8. Add `go-mod-check` reading `go.mod` dependencies
 9. Add `allowlist` pattern support for generated files
 10. Add custom heuristic weight overrides via JSON config

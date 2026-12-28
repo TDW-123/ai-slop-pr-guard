@@ -1,3 +1,4 @@
+import { readPythonProject } from './core/python-project.js';
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { analyzePr, parseUnifiedDiff } from './core/analyzer.js';
 
@@ -32,6 +33,7 @@ try {
       title: getInput('pr-title'),
       body: getInput('pr-body'),
       files: parseUnifiedDiff(diff),
+      ...readPythonProject(),
       knownDependencies: readPackageDeps(),
     },
     { maxScore },

@@ -1,3 +1,4 @@
+import { pythonImportCheckHeuristic } from './python-import-check.js';
 import { commentBloatHeuristic } from './comment-bloat.js';
 import { genericPrTextHeuristic } from './generic-pr-text.js';
 import { hallucinatedImportsHeuristic } from './hallucinated-imports.js';
@@ -14,6 +15,7 @@ export function createDefaultHeuristics(): SlopHeuristic[] {
     hallucinatedImportsHeuristic,
     commentBloatHeuristic,
     placeholderCodeHeuristic,
+    pythonImportCheckHeuristic,
   ];
 }
 
@@ -24,5 +26,6 @@ export {
   massiveRefactorHeuristic,
   missingTestsHeuristic,
   placeholderCodeHeuristic,
+  pythonImportCheckHeuristic,
 };
 export type { DiffFile, PrInput, SlopFinding, SlopHeuristic } from './types.js';

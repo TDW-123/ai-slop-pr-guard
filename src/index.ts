@@ -8,5 +8,6 @@ export {
   massiveRefactorHeuristic,
   missingTestsHeuristic,
   placeholderCodeHeuristic,
+  pythonImportCheckHeuristic,
 } from './heuristics/registry.js';
 export type { DiffFile, PrInput, SlopFinding, SlopHeuristic } from './heuristics/types.js';
