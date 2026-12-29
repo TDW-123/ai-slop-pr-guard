@@ -1,3 +1,4 @@
+import { readPythonProject } from './core/python-project.js';
 import { readFileSync } from 'node:fs';
 import { analyzePr, parseUnifiedDiff } from './core/analyzer.js';
 
@@ -21,7 +22,7 @@ const diff = diffFile ? readFileSync(diffFile, 'utf8') : '';
 const format = getFlag('format', 'markdown');
 const maxScore = Number(getFlag('max-score', '60')) || 60;
 const result = analyzePr(
-  { title: getFlag('title'), body: getFlag('body'), files: parseUnifiedDiff(diff) },
+  { title: getFlag('title'), body: getFlag('body'), files: parseUnifiedDiff(diff), ...readPythonProject() },
   { maxScore },
 );
 console.log(format === 'json' ? JSON.stringify(result, null, 2) : result.markdown);

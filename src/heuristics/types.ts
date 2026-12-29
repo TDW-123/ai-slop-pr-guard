@@ -8,6 +8,8 @@ export interface PrInput {
   readonly title: string;
   readonly body: string;
   readonly files: readonly DiffFile[];
+  readonly pyproject?: string | undefined;
+  readonly pythonModules?: readonly string[] | undefined;
   readonly knownDependencies?: readonly string[] | undefined;
 }
 
