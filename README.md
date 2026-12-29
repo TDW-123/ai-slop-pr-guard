@@ -43,9 +43,10 @@ jobs:
           max-score: '60'
 ```
 
-CLI:
+CLI: read a saved diff with `--diff`, or pipe one directly with `--stdin`. Choose one input source per run.
 ```bash
 npx ai-slop-pr-guard --diff pr.diff --title "feat: ..." --body "..." --format markdown
+git diff origin/main...HEAD | npx ai-slop-pr-guard --stdin --format json
 ```
 
 ## Contributing
